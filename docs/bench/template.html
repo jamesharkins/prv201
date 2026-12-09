@@ -1,4 +1,5 @@
 <title>Differential Bench</title>
+<meta name="claude:search" content="An interactive bench page that replays recorded fault diagnoses on simulated analog audio circuits, one measurement at a time. Pick a circuit and a unit, see the next test point lit on the schematic, the engine's belief over fault groups and the reading taken, then reveal the hidden fault. A statistics tab compares the engine with scripted troubleshooting baselines; styled like a service-manual bench sheet.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,6 +66,9 @@ nav.tabs a:focus-visible, button:focus-visible, select:focus-visible, .case:focu
 .chip.ooc { background: var(--bad-soft); }
 .chip.miss { background: var(--bad-soft); color: var(--bad); font-weight: 600; }
 .case-select { display: none; }
+.circ-filter { width: 100%; font: 14px var(--sans); padding: 8px; border-radius: 5px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); margin-bottom: 4px; }
+.chip.circ { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+
 
 .main { display: grid; gap: 14px; min-width: 0; }
 .unit-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 16px; }
@@ -159,7 +163,7 @@ table.tg td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vert
   <header class="top">
     <div class="brand">
       <h1>Differential <span>Bench</span></h1>
-      <p>Real diagnoses from the engine on held-out simulated units of a 59-part channel strip, step by step, and how the engine scored on the test set.</p>
+      <p>Real diagnoses from the engine on held-out simulated units of all six circuits (the 59-part channel strip and the five building blocks it is made from), step by step, and how the engine scored on the test set.</p>
     </div>
     <nav class="tabs" aria-label="Views">
       <a href="#diagnose" data-view="diagnose">Diagnose</a>
@@ -183,8 +187,8 @@ table.tg td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vert
       </div>
       <div class="panel">
         <div class="sch-scroll"><div class="sch" id="sch">
-          <img class="sch-light" alt="Schematic of the reference channel strip: power supply, triode stage, tone stack, op-amp stage and line driver" src="__SCH_LIGHT__">
-          <img class="sch-dark" alt="" aria-hidden="true" src="__SCH_DARK__">
+          <img class="sch-light" id="sch-light" alt="">
+          <img class="sch-dark" id="sch-dark" alt="" aria-hidden="true">
           <svg class="ov" id="overlay" viewBox="0 0 2436 1008" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
         </div></div>
         <div class="legend">
@@ -258,7 +262,7 @@ table.tg td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vert
 <script>
 (() => {
   const D = JSON.parse(document.getElementById("data").textContent);
-  const cases = D.cases, S = D.stats, TPS = D.testpoints.test_points;
+  const cases = D.cases, S = D.stats, C = D.circuits;
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const pct = (x, d = 1) => (100 * x).toFixed(d) + "%";
@@ -267,7 +271,7 @@ table.tg td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vert
     uninformative: "no remaining measurement was informative", exhausted: "no measurements were left", max_steps: "it hit the step limit" };
   const OOC = { flagged: "flagged it as outside the single-fault catalog", faulty_part: "named a group containing one of the altered parts", misleading: "pointed at healthy parts" };
   const BUDGET = 40;
-  let ci = 0, step = 0, revealed = false;
+  let ci = 0, step = 0, revealed = false, shownCircuit = null;
 
   function caseTag(c) {
     if (c.drawn_as_miss) return '<span class="chip miss">Random miss</span>';
@@ -275,14 +279,29 @@ table.tg td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vert
     if (c.aged) return '<span class="chip aged">Aged unit</span>';
     return "";
   }
-  function unitName(c) { return c.case_id.replace("channel_strip-", "").replace(/_/g, " "); }
+  function unitName(c) { return c.case_id.replace(c.circuit + "-", "").replace(/_/g, " "); }
+  function circName(c) { return C[c.circuit].name; }
+  const ALT = { channel_strip: "Schematic of the reference channel strip: power supply, triode stage, tone stack, op-amp stage and line driver",
+    psu: "Schematic of the power supply", triode: "Schematic of the triode stage", tone: "Schematic of the passive tone stack",
+    opamp: "Schematic of the op-amp stage", driver: "Schematic of the line driver" };
 
   // ---------- case list ----------
   const list = $("caselist"), sel = $("caseselect");
-  list.innerHTML = '<h2 class="label">' + cases.length + " units</h2>" + cases.map((c, i) =>
-    '<button class="case" type="button" data-i="' + i + '" aria-pressed="false"><span class="chips"><span class="chip">' +
-    esc(PERSONA[c.persona] || c.persona || "Complaint") + "</span>" + caseTag(c) + '</span><span class="q">' + esc(c.complaint) + "</span></button>").join("");
-  sel.innerHTML = cases.map((c, i) => '<option value="' + i + '">' + esc(unitName(c)) + (c.drawn_as_miss ? " (random miss)" : !c.single_fault ? " (out of catalog)" : c.aged ? " (aged)" : "") + "</option>").join("");
+  let filter = "all";
+  const count = (k) => cases.filter((c) => k === "all" || c.circuit === k).length;
+  const filterHtml = '<select class="circ-filter" id="circfilter" aria-label="Circuit"><option value="all">All six circuits (' + cases.length + ' units)</option>' +
+    D.order.map((k) => '<option value="' + k + '">' + esc(C[k].name) + " (" + count(k) + ")</option>").join("") + "</select>";
+  function drawList() {
+    const shown = cases.map((c, i) => [c, i]).filter(([c]) => filter === "all" || c.circuit === filter);
+    list.innerHTML = filterHtml + '<h2 class="label">' + shown.length + " units</h2>" + shown.map(([c, i]) =>
+      '<button class="case" type="button" data-i="' + i + '" aria-pressed="' + (i === ci) + '"><span class="chips"><span class="chip circ">' + esc(circName(c)) + '</span><span class="chip">' +
+      esc(PERSONA[c.persona] || c.persona || "Complaint") + "</span>" + caseTag(c) + '</span><span class="q">' + esc(c.complaint) + "</span></button>").join("");
+    $("circfilter").value = filter;
+    $("circfilter").addEventListener("change", (e) => { filter = e.target.value; const first = cases.findIndex((c) => filter === "all" || c.circuit === filter); drawList(); if (first >= 0) load(first); });
+  }
+  drawList();
+  sel.innerHTML = D.order.map((k) => '<optgroup label="' + esc(C[k].name) + '">' + cases.map((c, i) => [c, i]).filter(([c]) => c.circuit === k).map(([c, i]) =>
+    '<option value="' + i + '">' + esc(unitName(c)) + (c.drawn_as_miss ? " (random miss)" : !c.single_fault ? " (out of catalog)" : c.aged ? " (aged)" : "") + "</option>").join("") + "</optgroup>").join("");
   list.addEventListener("click", (e) => { const b = e.target.closest(".case"); if (b) load(+b.dataset.i); });
   sel.addEventListener("change", () => load(+sel.value));
 
@@ -294,7 +313,13 @@ table.tg td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vert
     const c = cases[ci];
     list.querySelectorAll(".case").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === ci)));
     sel.value = String(ci);
-    $("unit-title").textContent = "Unit " + unitName(c);
+    $("unit-title").textContent = circName(c) + ", unit " + unitName(c);
+    if (shownCircuit !== c.circuit) {
+      shownCircuit = c.circuit;
+      $("sch-light").src = C[c.circuit].sch_light; $("sch-light").alt = ALT[c.circuit] || "Schematic";
+      $("sch-dark").src = C[c.circuit].sch_dark;
+      $("overlay").setAttribute("viewBox", "0 0 " + C[c.circuit].width + " " + C[c.circuit].height);
+    }
     $("unit-chips").innerHTML = '<span class="chip">' + esc(PERSONA[c.persona] || "Complaint") + "</span>" + caseTag(c) + '<span class="chip">Hidden fault</span>';
     $("complaint").textContent = c.complaint;
     const done = c.steps.slice(0, step);
@@ -331,7 +356,7 @@ table.tg td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vert
           (ok ? " The engine named the right group." : " The engine named the wrong group.");
         else body = "Hidden change: <b>" + esc(c.truth_label) + "</b>, which is outside the single-fault catalog. The engine " + esc(OOC[c.ooc_outcome] || c.ooc_outcome) + ".";
         h += '<div class="verdict ' + (ok || c.ooc_outcome === "faulty_part" ? "ok" : "no") + '" style="margin-top:10px"><h3>' + (c.single_fault ? (ok ? "Correct" : "Miss") : ok ? "Flagged" : c.ooc_outcome === "faulty_part" ? "Pointed at an altered part" : "Misled") + "</h3><div>" + body + "</div></div>";
-        if (c.drawn_as_miss) { const M = S.misses; h += '<p class="note">Drawn at random from the ' + M.n + ' channel-strip test units the full system got wrong (of ' + M.of.toLocaleString() + '). Misses look alike: ' + M.confident + ' of ' + M.n + ' stopped at 90% confidence or more, after a median of ' + M.median_steps + ' measurements (' + M.median_steps_correct + ' for correct diagnoses), and ' + pct(M.unmodeled_share, 0) + ' wrongly concluded that no single fault fits.</p>'; }
+        if (c.drawn_as_miss) { const M = C[c.circuit].misses; h += '<p class="note">Drawn at random from the ' + M.n + " " + esc(circName(c).toLowerCase()) + ' test units the full system got wrong (of ' + M.of.toLocaleString() + '). Of those ' + M.n + ', ' + M.confident + ' stopped at 90% confidence or more, after a median of ' + M.median_steps + ' measurements (' + M.median_steps_correct + ' for correct diagnoses), and ' + pct(M.unmodeled_share, 0) + ' wrongly concluded that no single fault fits.</p>'; }
         h += '<div class="btns"><button type="button" id="restart">Replay from the start</button><button class="primary" type="button" id="nextcase">Next unit</button></div>';
       }
       p.innerHTML = h;
@@ -356,16 +381,20 @@ table.tg td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vert
   }
 
   function drawOverlay(done, next) {
+    const circ = C[cases[ci].circuit], TPS = circ.test_points;
+    // marks were sized for the channel strip's 2436-unit-wide drawing; keep them the same on screen
+    const k = Math.max(0.42, circ.width / 2436);
     const doneTps = new Set(done.map((s) => s.tp).filter(Boolean));
     const hvTps = new Set(Object.keys(TPS).filter((k) => TPS[k].hv));
     cases[ci].steps.forEach((s) => { if (s.hv && s.tp) hvTps.add(s.tp); });
     let h = "";
-    for (const [k, t] of Object.entries(TPS)) {
-      const isNext = next && next.tp === k, isDone = doneTps.has(k);
-      if (isNext) h += '<circle class="ring" cx="' + t.x + '" cy="' + t.y + '" r="22"></circle>';
-      h += '<circle class="tp-dot' + (isNext ? " tp-next" : isDone ? " tp-done" : "") + '" cx="' + t.x + '" cy="' + t.y + '" r="' + (isNext || isDone ? 13 : 9) + '"></circle>';
-      if (hvTps.has(k)) h += '<path class="hv-tri" d="M' + (t.x + 16) + " " + (t.y - 44) + " l15 26 h-30z\"></path>";
-      if (isNext || isDone) h += '<text class="tp-text" x="' + (t.x + 18) + '" y="' + (t.y + 36) + '">' + k + "</text>";
+    for (const [name, t] of Object.entries(TPS)) {
+      const isNext = next && next.tp === name, isDone = doneTps.has(name);
+      if (isNext) h += '<circle class="ring" cx="' + t.x + '" cy="' + t.y + '" r="' + 22 * k + '" style="stroke-width:' + 5 * k + '"></circle>';
+      h += '<circle class="tp-dot' + (isNext ? " tp-next" : isDone ? " tp-done" : "") + '" cx="' + t.x + '" cy="' + t.y + '" r="' + (isNext || isDone ? 13 : 9) * k + '" style="stroke-width:' + 3 * k + '"></circle>';
+      if (hvTps.has(name)) h += '<path class="hv-tri" style="stroke-width:' + 2 * k + '" d="M' + (t.x + 16 * k) + " " + (t.y - 44 * k) + " l" + 15 * k + " " + 26 * k + " h" + (-30 * k) + 'z"></path>';
+      // the five block schematics print their own legible test-point labels; only the dense channel strip needs one drawn
+      if ((isNext || isDone) && circ.width > 1500) h += '<text class="tp-text" style="font-size:' + 26 * k + "px;stroke-width:" + 7 * k + 'px" x="' + (t.x + 18 * k) + '" y="' + (t.y + 36 * k) + '">' + name + "</text>";
     }
     $("overlay").innerHTML = h;
   }
@@ -443,8 +472,8 @@ table.tg td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vert
   const nAged = cases.filter((c) => c.split === "test_aged").length, nOoc = cases.filter((c) => !c.single_fault).length;
   const nMatch = cases.filter((c) => c.matches_stored_run).length;
   $("about-list").innerHTML = [
-    "<b>" + nTest + "</b> channel-strip units drawn at random (fixed seed) from the 2,500 held-out test units, plus <b>" + nMiss + "</b> drawn at random from the units the full system got wrong, so the page shows how it fails as well as how it succeeds.",
-    "<b>" + nAged + "</b> aged units (electrolytics dried out, resistors drifted, tubes worn) and <b>" + nOoc + "</b> units outside the single-fault catalog (double faults and wrong-value parts), replayed here. Their full test runs are still to be scored.",
+    "<b>" + nTest + "</b> units drawn at random (fixed seed) from the held-out test units of all six circuits (" + D.order.map((k) => esc(C[k].name.toLowerCase()) + " " + cases.filter((c) => c.circuit === k && c.split === "test" && !c.drawn_as_miss).length + " of " + C[k].n_test.toLocaleString()).join(", ") + "), plus <b>" + nMiss + "</b> drawn at random from the units the full system got wrong, so the page shows how it fails as well as how it succeeds.",
+    "<b>" + nAged + "</b> aged units (electrolytics dried out, resistors drifted, tubes worn) and <b>" + nOoc + "</b> units outside the single-fault catalog (double faults and wrong-value parts), drawn the same way from their test sets.",
     "Each replay runs the same engine code as the evaluation harness (the full system: offline complaint reader plus engine). All " + nMatch + " replays of stored test units take exactly the measurements the stored run took.",
     "Every unit is a SPICE simulation with each part drawn inside its tolerance plus one hidden fault; readings carry a meter's real error and loading. Complaints were generated from the unit's simulated symptoms in three voices and never name a part.",
     "Statistics come from the stored test runs: 5,000 single-fault units across six circuits, scored after the targets were locked."

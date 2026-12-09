@@ -1,8 +1,9 @@
 """Build docs/bench/index.html: the Differential Bench page (open it in any browser).
 
-Replays held-out test units through the same engine the evaluation harness uses (system
-"hybrid"), step by step, checks each replay against the stored test run (same measurement
-sequence), adds the statistics of the stored test runs, and fills docs/bench/template.html.
+Replays held-out test units of all six circuits through the same engine the evaluation
+harness uses (system "hybrid"), step by step, checks each replay against the stored test
+run (same measurement sequence), adds the statistics of the stored test runs, and fills
+docs/bench/template.html.
 Every number on the page comes from data/eval/runs/ and results/. Run from the repository
 root: python tools/build_bench.py
 """
@@ -22,10 +23,14 @@ from eval import harness as H
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "bench" / "index.html"
-CID = "channel_strip"
-N_TEST, N_AGED, N_OOC = 30, 6, 4
+CID = "channel_strip"  # the 59-part circuit the statistics' "channel strip only" view uses
+CIRCUITS = ["channel_strip", "psu", "triode", "tone", "opamp", "driver"]
+# units replayed per circuit: (test, aged, outside the catalog, random misses)
+PLAN = {"channel_strip": (30, 6, 4, 4)}
+PLAN_BLOCK = (8, 2, 2, 2)
 spec = H.SYSTEMS["hybrid"]
-bundle = H.bundle_for(CID, spec.model_variant)
+BUNDLES = {c: H.bundle_for(c, spec.model_variant) for c in CIRCUITS}
+bundle = BUNDLES[CID]
 KIND_WHAT = {"dc": "DC voltage", "ac": "gain at 1 kHz", "ac20": "gain at 20 Hz", "ac20k": "gain at 20 kHz",
              "hum": "hum (120 Hz)", "thd": "distortion (THD)", "lift": "lift and test the part"}
 
@@ -34,7 +39,7 @@ def label(h: str) -> str:
     return "No single fault fits (unmodeled)" if h == "unmodeled" else fault_label(h)
 
 
-def groups_top(s: DiagnosisSession, k: int = 6) -> list[dict]:
+def groups_top(s: DiagnosisSession, bundle, k: int = 6) -> list[dict]:
     out = []
     for g, p in s.ranked_groups(k=k):
         if g == -1:
@@ -45,7 +50,8 @@ def groups_top(s: DiagnosisSession, k: int = 6) -> list[dict]:
     return out
 
 
-def replay(row: dict, meta: dict, split: str) -> dict:
+def replay(cid: str, row: dict, meta: dict, split: str) -> dict:
+    bundle = BUNDLES[cid]
     case_id = str(row["case_id"])
     truth = str(row["hypothesis"])
     single = "+" not in truth and truth in bundle.hypotheses
@@ -62,7 +68,7 @@ def replay(row: dict, meta: dict, split: str) -> dict:
                          seed=H.noise_seed(case_id, "policy") % (2**31), cost_scale=spec.cost_scale,
                          complaint_prior=from_complaint, confirm_at=spec.confirm_at)
     steps, reason = [], ""
-    start = {"groups": groups_top(s), "unmodeled": round(float(s.posterior()[-1]), 4),
+    start = {"groups": groups_top(s, bundle), "unmodeled": round(float(s.posterior()[-1]), 4),
              "entropy_bits": round(float(s.entropy_bits()), 3)}
     for _ in range(200):
         stop, reason = s.status()
@@ -99,7 +105,7 @@ def replay(row: dict, meta: dict, split: str) -> dict:
             "entropy_before": round(float(rec.entropy_bits), 3), "alternatives": alts,
             "expected": expected,
             "reading": ("out of tolerance" if value >= 0.5 else "within tolerance") if o.is_lift else fmt_reading(o.kind, value),
-            "spent": float(s.cost_spent), "groups": groups_top(s),
+            "spent": float(s.cost_spent), "groups": groups_top(s, bundle),
             "unmodeled": round(float(s.posterior()[-1]), 4),
         })
     else:
@@ -109,7 +115,7 @@ def replay(row: dict, meta: dict, split: str) -> dict:
     top_group = int(ranked[0][0])
     truth_members = [label(h) for h in bundle.groups.members(truth_group)] if single else []
     return {
-        "case_id": case_id, "split": split, "truth": truth,
+        "case_id": case_id, "circuit": cid, "split": split, "truth": truth,
         "truth_label": label(truth) if single else " + ".join(label(t) for t in truth.split("+")),
         "truth_group_members": truth_members, "single_fault": single,
         "aged": bool(row.get("aged", False)), "persona": meta.get("persona", ""),
@@ -121,8 +127,9 @@ def replay(row: dict, meta: dict, split: str) -> dict:
     }
 
 
-def pick(split: str, n: int, seed: int, single_only: bool = True) -> list[tuple[dict, dict]]:
-    df, meta = H.load_split(CID, split)
+def pick(cid: str, split: str, n: int, seed: int, single_only: bool = True) -> list[tuple[dict, dict]]:
+    bundle = BUNDLES[cid]
+    df, meta = H.load_split(cid, split)
     rows = df.to_dict("records")
     idx = list(range(len(rows)))
     if single_only:
@@ -133,37 +140,43 @@ def pick(split: str, n: int, seed: int, single_only: bool = True) -> list[tuple[
 
 
 cases = []
-# four misses drawn at random from the stored test run, so the page shows failures too
-_st = pd.read_parquet(ROOT / f"data/eval/runs/hybrid__{CID}__test.parquet")
-_miss = sorted(np.random.default_rng(2029).choice(_st[_st.single_fault & ~_st.correct].case_id.to_numpy(), size=4, replace=False).tolist())
-_df, _meta = H.load_split(CID, "test")
-_rows = _df.to_dict("records")
-_by_id = {str(r["case_id"]): (r, m) for r, m in zip(_rows, _meta, strict=True)}
-for cid_ in _miss:
-    r_, m_ = _by_id[cid_]
-    c = replay(r_, m_, "test")
-    c["drawn_as_miss"] = True
-    c["matches_stored_run"] = json.loads(_st.set_index("case_id").loc[cid_, "keys"]) == c["keys"]
-    cases.append(c)
-    print("miss", cid_, c["truth"], "steps", len(c["steps"]), "correct", c["correct"], "match", c["matches_stored_run"])
-for split, n, seed, single in (("test", N_TEST, 2026, True), ("test_aged", N_AGED, 2027, True), ("unmodeled_test", N_OOC, 2028, False)):
-    try:
-        picked = pick(split, n, seed, single)
-    except Exception as e:
-        print("skip split", split, e)
-        continue
-    stored = None
-    sys_name = "hybrid"
-    p = ROOT / f"data/eval/runs/{sys_name}__{CID}__{split}.parquet"
-    if p.exists():
-        stored = pd.read_parquet(p).set_index("case_id")
-    for row, meta in picked:
-        c = replay(row, meta, split)
-        if stored is not None and c["case_id"] in stored.index:
-            c["matches_stored_run"] = json.loads(stored.loc[c["case_id"], "keys"]) == c["keys"]
+misses = {}
+for cid in CIRCUITS:
+    n_test, n_aged, n_ooc, n_miss = PLAN.get(cid, PLAN_BLOCK)
+    # misses drawn at random from the stored test run, so the page shows failures too
+    _st = pd.read_parquet(ROOT / f"data/eval/runs/hybrid__{cid}__test.parquet")
+    _cs = _st[_st.single_fault]
+    _m, _c = _cs[~_cs.correct], _cs[_cs.correct]
+    misses[cid] = {"n": len(_m), "of": len(_cs), "confident": int((_m.confidence >= 0.9).sum()),
+                   "median_steps": float(_m.steps.median()), "median_steps_correct": float(_c.steps.median()),
+                   "unmodeled_share": round(float((_m.top_hypothesis == "unmodeled").mean()), 3)}
+    _miss = sorted(np.random.default_rng(2029).choice(_m.case_id.to_numpy(), size=min(n_miss, len(_m)), replace=False).tolist())
+    _df, _meta = H.load_split(cid, "test")
+    _by_id = {str(r["case_id"]): (r, m) for r, m in zip(_df.to_dict("records"), _meta, strict=True)}
+    for cid_ in _miss:
+        r_, m_ = _by_id[cid_]
+        c = replay(cid, r_, m_, "test")
+        c["drawn_as_miss"] = True
+        c["matches_stored_run"] = json.loads(_st.set_index("case_id").loc[cid_, "keys"]) == c["keys"]
         cases.append(c)
-        print(split, c["case_id"], c["truth"], "steps", len(c["steps"]), "correct", c["correct"],
-              "match", c.get("matches_stored_run"))
+        print("miss", cid_, c["truth"], "steps", len(c["steps"]), "correct", c["correct"], "match", c["matches_stored_run"])
+    for split, n, seed, single in (("test", n_test, 2026, True), ("test_aged", n_aged, 2027, True), ("unmodeled_test", n_ooc, 2028, False)):
+        try:
+            picked = pick(cid, split, n, seed, single)
+        except Exception as e:
+            print("skip split", cid, split, e)
+            continue
+        stored = None
+        p = ROOT / f"data/eval/runs/hybrid__{cid}__{split}.parquet"
+        if p.exists():
+            stored = pd.read_parquet(p).set_index("case_id")
+        for row, meta in picked:
+            c = replay(cid, row, meta, split)
+            if stored is not None and c["case_id"] in stored.index:
+                c["matches_stored_run"] = json.loads(stored.loc[c["case_id"], "keys"]) == c["keys"]
+            cases.append(c)
+            print(split, c["case_id"], c["truth"], "steps", len(c["steps"]), "correct", c["correct"],
+                  "match", c.get("matches_stored_run"))
 
 # ---------- statistics from the stored test runs ----------
 def summarize(df: pd.DataFrame) -> dict:
@@ -205,31 +218,28 @@ stats["group_sizes"] = {int(k): int(v) for k, v in sizes.value_counts().sort_ind
 stats["n_hypotheses"] = len(bundle.hypotheses)
 
 targets = json.loads((ROOT / "results/targets.json").read_text())
-tp = json.loads((ROOT / f"circuits/{CID}/{CID}_testpoints.json").read_text())
-svg = (ROOT / f"circuits/{CID}/{CID}_schematic.svg").read_text()
-svg_dark = (ROOT / f"circuits/{CID}/{CID}_schematic_dark.svg").read_text()
-DATA = {"cases": cases, "stats": stats,
-                           "targets": [{k: t.get(k) for k in ("id", "plain", "text", "pilot_text", "role", "primary")} for t in targets["targets"]],
-                           "locked_on": targets.get("locked_on"), "testpoints": tp,
-                           "schematic_svg": svg, "schematic_svg_dark": svg_dark}
-
-# misses on the channel strip, described on the page next to the replayed misses
-_cs = _st[_st.single_fault]
-_m, _c = _cs[~_cs.correct], _cs[_cs.correct]
-DATA["stats"]["misses"] = {"n": len(_m), "of": len(_cs),
-                           "confident": int((_m.confidence >= 0.9).sum()),
-                           "median_steps": float(_m.steps.median()),
-                           "median_steps_correct": float(_c.steps.median()),
-                           "unmodeled_share": round(float((_m.top_hypothesis == "unmodeled").mean()), 3)}
 
 
 def svg_uri(svg_text: str) -> str:
     return "data:image/svg+xml;base64," + base64.b64encode(svg_text.encode()).decode()
 
 
+NAMES = {"channel_strip": "Channel strip", "psu": "Power supply", "triode": "Triode stage",
+         "tone": "Tone stack", "opamp": "Op-amp stage", "driver": "Line driver"}
+circuits = {}
+for cid in CIRCUITS:
+    tp = json.loads((ROOT / f"circuits/{cid}/{cid}_testpoints.json").read_text())
+    st = pd.read_parquet(ROOT / f"data/eval/runs/hybrid__{cid}__test.parquet")
+    circuits[cid] = {"name": NAMES[cid], "width": tp["width"], "height": tp["height"],
+                     "test_points": tp["test_points"], "misses": misses[cid], "n_test": int(st.single_fault.sum()),
+                     "sch_light": svg_uri((ROOT / f"circuits/{cid}/{cid}_schematic.svg").read_text()),
+                     "sch_dark": svg_uri((ROOT / f"circuits/{cid}/{cid}_schematic_dark.svg").read_text())}
+DATA = {"cases": cases, "stats": stats, "circuits": circuits, "order": CIRCUITS,
+        "targets": [{k: t.get(k) for k in ("id", "plain", "text", "pilot_text", "role", "primary")} for t in targets["targets"]],
+        "locked_on": targets.get("locked_on")}
+
 page = (ROOT / "docs" / "bench" / "template.html").read_text(encoding="utf-8")
-page = (page.replace("__SCH_LIGHT__", svg_uri(svg)).replace("__SCH_DARK__", svg_uri(svg_dark))
-        .replace("__DATA__", json.dumps(DATA).replace("</", "<\\/")))
+page = page.replace("__DATA__", json.dumps(DATA).replace("</", "<\\/"))
 OUT.write_text('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
                '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
                + page + "\n</html>\n", encoding="utf-8")

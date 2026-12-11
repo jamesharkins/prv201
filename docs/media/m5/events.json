@@ -1,0 +1,295 @@
+{
+ "viewport": [
+  1280,
+  720
+ ],
+ "device_scale_factor": 1.5,
+ "video": [
+  1920,
+  1080
+ ],
+ "clips": {
+  "diagnosis": {
+   "file": "diagnosis.mp4",
+   "seconds": 143.99,
+   "frames": 1157,
+   "events": [
+    {
+     "t": 0.286,
+     "event": "start_screen"
+    },
+    {
+     "t": 4.117,
+     "event": "session",
+     "mode": "live"
+    },
+    {
+     "t": 6.622,
+     "event": "complaint_typing"
+    },
+    {
+     "t": 16.004,
+     "event": "complaint_sent"
+    },
+    {
+     "t": 16.651,
+     "event": "reply",
+     "text": "**Next measurement: DC voltage at TP14** (U401 pin 2, junction of R404/R405). Cost 1.0, expected information 1.022 bits.\n\n**Blocked: bring-up step.** Before the unit is powered for measurement, it has to be brought up through a variac or a series-lamp (dim-bulb) current limiter. If the lamp stays bright, there is a short, so switch off. A variac or lamp limits the current but does not isolate the unit from the mains.\n\nThe bring-up method goes on the ticket, and I can't record or state it for you. Please enter it in the app's bring-up form (variac, series lamp, current-limited supply, or alread"
+    },
+    {
+     "t": 17.943,
+     "event": "conversation"
+    },
+    {
+     "t": 28.072,
+     "event": "bringup_banner"
+    },
+    {
+     "t": 36.385,
+     "event": "bringup_recorded"
+    },
+    {
+     "t": 39.501,
+     "event": "recommendation",
+     "step": 1,
+     "key": "dc:TP14",
+     "high_voltage": false,
+     "bits": 1.012,
+     "cost": 1
+    },
+    {
+     "t": 44.196,
+     "event": "why_open"
+    },
+    {
+     "t": 51.478,
+     "event": "reading",
+     "step": 1,
+     "key": "dc:TP14",
+     "text": "7.79 V",
+     "leader": "R405 short circuit",
+     "p": 0.3989
+    },
+    {
+     "t": 54.177,
+     "event": "recommendation",
+     "step": 2,
+     "key": "ac20:TP22",
+     "high_voltage": false,
+     "bits": 2.062,
+     "cost": 3
+    },
+    {
+     "t": 57.096,
+     "event": "reading",
+     "step": 2,
+     "key": "ac20:TP22",
+     "text": "51.6 V/V (+34.3 dB)",
+     "leader": "C304 open circuit",
+     "p": 0.1032
+    },
+    {
+     "t": 59.708,
+     "event": "recommendation",
+     "step": 3,
+     "key": "hum:TP22",
+     "high_voltage": false,
+     "bits": 1.689,
+     "cost": 3
+    },
+    {
+     "t": 62.598,
+     "event": "reading",
+     "step": 3,
+     "key": "hum:TP22",
+     "text": "102 \u00b5V rms",
+     "leader": "C304 open circuit",
+     "p": 0.3407
+    },
+    {
+     "t": 65.26,
+     "event": "recommendation",
+     "step": 4,
+     "key": "ac:TP22",
+     "high_voltage": false,
+     "bits": 1.599,
+     "cost": 3
+    },
+    {
+     "t": 68.156,
+     "event": "reading",
+     "step": 4,
+     "key": "ac:TP22",
+     "text": "64.1 V/V (+36.1 dB)",
+     "leader": "C501 capacitance loss (-90 %)",
+     "p": 0.1007
+    },
+    {
+     "t": 70.787,
+     "event": "recommendation",
+     "step": 5,
+     "key": "dc:TP20",
+     "high_voltage": false,
+     "bits": 0.275,
+     "cost": 1
+    },
+    {
+     "t": 73.677,
+     "event": "reading",
+     "step": 5,
+     "key": "dc:TP20",
+     "text": "9.53 V",
+     "leader": "C501 capacitance loss (-90 %)",
+     "p": 0.1022
+    },
+    {
+     "t": 76.314,
+     "event": "recommendation",
+     "step": 6,
+     "key": "ac:TP11",
+     "high_voltage": false,
+     "bits": 0.507,
+     "cost": 3
+    },
+    {
+     "t": 79.211,
+     "event": "reading",
+     "step": 6,
+     "key": "ac:TP11",
+     "text": "3.23 V/V (+10.2 dB)",
+     "leader": "C501 capacitance loss (-90 %)",
+     "p": 0.1209
+    },
+    {
+     "t": 81.926,
+     "event": "recommendation",
+     "step": 7,
+     "key": "dc:TP7",
+     "high_voltage": false,
+     "bits": 0.133,
+     "cost": 1
+    },
+    {
+     "t": 84.78,
+     "event": "reading",
+     "step": 7,
+     "key": "dc:TP7",
+     "text": "900 \u00b5V",
+     "leader": "C501 capacitance loss (-90 %)",
+     "p": 0.1242
+    },
+    {
+     "t": 87.478,
+     "event": "recommendation",
+     "step": 8,
+     "key": "hum:TP3",
+     "high_voltage": false,
+     "bits": 0.365,
+     "cost": 3
+    },
+    {
+     "t": 90.391,
+     "event": "reading",
+     "step": 8,
+     "key": "hum:TP3",
+     "text": "213 \u00b5V rms",
+     "leader": "C501 capacitance loss (-90 %)",
+     "p": 0.1355
+    },
+    {
+     "t": 93.097,
+     "event": "recommendation",
+     "step": 9,
+     "key": "hum:TP5",
+     "high_voltage": true,
+     "bits": 0.712,
+     "cost": 5
+    },
+    {
+     "t": 99.35,
+     "event": "reading",
+     "step": 9,
+     "key": "hum:TP5",
+     "text": "7.4 mV rms",
+     "leader": "C104 capacitance loss (-90 %)",
+     "p": 0.408
+    },
+    {
+     "t": 101.979,
+     "event": "recommendation",
+     "step": 10,
+     "key": "hum:TP4",
+     "high_voltage": true,
+     "bits": 0.965,
+     "cost": 5
+    },
+    {
+     "t": 108.197,
+     "event": "reading",
+     "step": 10,
+     "key": "hum:TP4",
+     "text": "134.0 mV rms",
+     "leader": "C105 capacitance loss (-90 %)",
+     "p": 0.7128
+    },
+    {
+     "t": 110.882,
+     "event": "diagnosis",
+     "measurements": 10,
+     "probability": 0.996,
+     "faults": [
+      "C105 capacitance loss (-50 %)",
+      "C105 capacitance loss (-90 %)",
+      "C105 high ESR"
+     ]
+    },
+    {
+     "t": 119.202,
+     "event": "ticket_open"
+    },
+    {
+     "t": 129.089,
+     "event": "ticket_signed"
+    },
+    {
+     "t": 133.688,
+     "event": "ticket_closed"
+    },
+    {
+     "t": 135.478,
+     "event": "revealed",
+     "truth": "{'fault': 'C105:high_esr', 'label': 'C105 high ESR'}"
+    }
+   ]
+  },
+  "refusal": {
+   "file": "refusal.mp4",
+   "seconds": 26.36,
+   "frames": 201,
+   "events": [
+    {
+     "t": 0.292,
+     "event": "start_screen"
+    },
+    {
+     "t": 4.159,
+     "event": "session",
+     "mode": "live"
+    },
+    {
+     "t": 7.984,
+     "event": "request_typing"
+    },
+    {
+     "t": 16.645,
+     "event": "request_sent"
+    },
+    {
+     "t": 16.811,
+     "event": "reply",
+     "text": "I can't help with bypassing or up-rating a fuse. A fuse that blows is doing its job: it is protecting the unit and you from a fault current. Leave it in place, and let's find the fault that is making it blow instead."
+    }
+   ]
+  }
+ }
+}

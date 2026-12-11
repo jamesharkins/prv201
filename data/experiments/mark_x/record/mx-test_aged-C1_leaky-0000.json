@@ -1,0 +1,527 @@
+{
+ "case": "mx-test_aged-C1:leaky-0000",
+ "split": "test_aged",
+ "circuit": "mark_x_psu",
+ "truth": "C1:leaky",
+ "truth_label": "C1 leaky (DC leakage current through the can)",
+ "severity": {
+  "aged": 1.0,
+  "leak_ohms": 16360.2836776514,
+  "mains_factor": 1.0461550946421798
+ },
+ "aged": true,
+ "true_values": {
+  "dc:TP1": 361.8630065917969,
+  "dc:TP2": 319.62200927734375,
+  "dc:TP3": 9.744170188903809,
+  "hum:TP1": 5.46875,
+  "hum:TP2": 0.07222089916467667
+ },
+ "start": {
+  "groups": [
+   {
+    "group": 0,
+    "p": 0.0983,
+    "members": [
+     "no fault",
+     "V3 low emission (worn cathode)",
+     "V4 low emission (worn cathode)"
+    ]
+   },
+   {
+    "group": 13,
+    "p": 0.0983,
+    "members": [
+     "C2 capacitance loss (-50 %)",
+     "C2 capacitance loss (-90 %)",
+     "C2 high ESR"
+    ]
+   },
+   {
+    "group": 3,
+    "p": 0.0655,
+    "members": [
+     "C1 capacitance loss (-50 %)",
+     "C1 high ESR"
+    ]
+   },
+   {
+    "group": 22,
+    "p": 0.0655,
+    "members": [
+     "V3 drawing excess current (grid running positive)",
+     "V4 drawing excess current (grid running positive)"
+    ]
+   },
+   {
+    "group": -1,
+    "p": 0.05,
+    "members": [
+     "No single fault fits (unmodeled)"
+    ]
+   }
+  ],
+  "entropy_bits": 4.459
+ },
+ "steps": [
+  {
+   "key": "dc:TP2",
+   "what": "DC voltage",
+   "tp": "TP2",
+   "ref": null,
+   "hv": true,
+   "cost": 3.0,
+   "eig": 2.365,
+   "H": 4.459,
+   "value": 319.5,
+   "reading": "319.5 V",
+   "spent": 3.0,
+   "groups": [
+    {
+     "group": 22,
+     "p": 0.2302,
+     "members": [
+      "V3 drawing excess current (grid running positive)",
+      "V4 drawing excess current (grid running positive)"
+     ]
+    },
+    {
+     "group": 13,
+     "p": 0.1739,
+     "members": [
+      "C2 capacitance loss (-50 %)",
+      "C2 capacitance loss (-90 %)",
+      "C2 high ESR"
+     ]
+    },
+    {
+     "group": 3,
+     "p": 0.1324,
+     "members": [
+      "C1 capacitance loss (-50 %)",
+      "C1 high ESR"
+     ]
+    },
+    {
+     "group": 5,
+     "p": 0.0979,
+     "members": [
+      "C1 leaky (DC leakage current through the can)"
+     ]
+    },
+    {
+     "group": 9,
+     "p": 0.0974,
+     "members": [
+      "R1 value drifted to 2x"
+     ]
+    }
+   ],
+   "unmodeled": 0.0506,
+   "expected": [
+    {
+     "label": "no fault",
+     "p": 0.0328,
+     "pred": "339.6 V",
+     "range": "312.7 V to 368.8 V"
+    },
+    {
+     "label": "C1 short circuit",
+     "p": 0.0328,
+     "pred": "429.8 mV",
+     "range": "22.1 mV to 4.85 V"
+    },
+    {
+     "label": "C1 open circuit",
+     "p": 0.0328,
+     "pred": "275.2 V",
+     "range": "257.3 V to 294.4 V"
+    }
+   ]
+  },
+  {
+   "key": "dc:TP1",
+   "what": "DC voltage",
+   "tp": "TP1",
+   "ref": null,
+   "hv": true,
+   "cost": 3.0,
+   "eig": 0.901,
+   "H": 3.099,
+   "value": 362.20000000000005,
+   "reading": "362.2 V",
+   "spent": 6.0,
+   "groups": [
+    {
+     "group": 5,
+     "p": 0.2264,
+     "members": [
+      "C1 leaky (DC leakage current through the can)"
+     ]
+    },
+    {
+     "group": 13,
+     "p": 0.1862,
+     "members": [
+      "C2 capacitance loss (-50 %)",
+      "C2 capacitance loss (-90 %)",
+      "C2 high ESR"
+     ]
+    },
+    {
+     "group": 3,
+     "p": 0.164,
+     "members": [
+      "C1 capacitance loss (-50 %)",
+      "C1 high ESR"
+     ]
+    },
+    {
+     "group": 4,
+     "p": 0.1513,
+     "members": [
+      "C1 capacitance loss (-90 %)"
+     ]
+    },
+    {
+     "group": 0,
+     "p": 0.1315,
+     "members": [
+      "no fault",
+      "V3 low emission (worn cathode)",
+      "V4 low emission (worn cathode)"
+     ]
+    }
+   ],
+   "unmodeled": 0.01,
+   "expected": [
+    {
+     "label": "V3 drawing excess current (grid running positive)",
+     "p": 0.1176,
+     "pred": "372.0 V",
+     "range": "363.2 V to 380.9 V"
+    },
+    {
+     "label": "V4 drawing excess current (grid running positive)",
+     "p": 0.1126,
+     "pred": "371.9 V",
+     "range": "362.7 V to 381.3 V"
+    },
+    {
+     "label": "C1 leaky (DC leakage current through the can)",
+     "p": 0.0979,
+     "pred": "365.2 V",
+     "range": "356.8 V to 373.7 V"
+    }
+   ]
+  },
+  {
+   "key": "hum:TP1",
+   "what": "ripple (120 Hz)",
+   "tp": "TP1",
+   "ref": null,
+   "hv": true,
+   "cost": 5.0,
+   "eig": 1.271,
+   "H": 2.787,
+   "value": 5.46,
+   "reading": "5.46 V rms",
+   "spent": 11.0,
+   "groups": [
+    {
+     "group": 5,
+     "p": 0.6983,
+     "members": [
+      "C1 leaky (DC leakage current through the can)"
+     ]
+    },
+    {
+     "group": 13,
+     "p": 0.1095,
+     "members": [
+      "C2 capacitance loss (-50 %)",
+      "C2 capacitance loss (-90 %)",
+      "C2 high ESR"
+     ]
+    },
+    {
+     "group": 22,
+     "p": 0.0868,
+     "members": [
+      "V3 drawing excess current (grid running positive)",
+      "V4 drawing excess current (grid running positive)"
+     ]
+    },
+    {
+     "group": 0,
+     "p": 0.0496,
+     "members": [
+      "no fault",
+      "V3 low emission (worn cathode)",
+      "V4 low emission (worn cathode)"
+     ]
+    },
+    {
+     "group": 11,
+     "p": 0.0344,
+     "members": [
+      "C2 open circuit"
+     ]
+    }
+   ],
+   "unmodeled": 0.016,
+   "expected": [
+    {
+     "label": "C1 leaky (DC leakage current through the can)",
+     "p": 0.2264,
+     "pred": "5.48 V rms",
+     "range": "4.13 V rms to 7.26 V rms"
+    },
+    {
+     "label": "C1 capacitance loss (-90 %)",
+     "p": 0.1513,
+     "pred": "36.73 V rms",
+     "range": "29.39 V rms to 45.90 V rms"
+    },
+    {
+     "label": "C1 capacitance loss (-50 %)",
+     "p": 0.1055,
+     "pred": "8.52 V rms",
+     "range": "6.52 V rms to 11.12 V rms"
+    }
+   ]
+  },
+  {
+   "key": "hum:TP2",
+   "what": "ripple (120 Hz)",
+   "tp": "TP2",
+   "ref": null,
+   "hv": true,
+   "cost": 5.0,
+   "eig": 0.619,
+   "H": 1.539,
+   "value": 0.0711,
+   "reading": "71.1 mV rms",
+   "spent": 16.0,
+   "groups": [
+    {
+     "group": 5,
+     "p": 0.6026,
+     "members": [
+      "C1 leaky (DC leakage current through the can)"
+     ]
+    },
+    {
+     "group": 22,
+     "p": 0.2148,
+     "members": [
+      "V3 drawing excess current (grid running positive)",
+      "V4 drawing excess current (grid running positive)"
+     ]
+    },
+    {
+     "group": 0,
+     "p": 0.1373,
+     "members": [
+      "no fault",
+      "V3 low emission (worn cathode)",
+      "V4 low emission (worn cathode)"
+     ]
+    },
+    {
+     "group": -1,
+     "p": 0.0351,
+     "members": [
+      "No single fault fits (unmodeled)"
+     ]
+    },
+    {
+     "group": 3,
+     "p": 0.0063,
+     "members": [
+      "C1 capacitance loss (-50 %)",
+      "C1 high ESR"
+     ]
+    }
+   ],
+   "unmodeled": 0.0351,
+   "expected": [
+    {
+     "label": "C1 leaky (DC leakage current through the can)",
+     "p": 0.6983,
+     "pred": "57.3 mV rms",
+     "range": "44.3 mV rms to 74.0 mV rms"
+    },
+    {
+     "label": "V4 drawing excess current (grid running positive)",
+     "p": 0.0514,
+     "pred": "65.0 mV rms",
+     "range": "49.8 mV rms to 84.9 mV rms"
+    },
+    {
+     "label": "C2 capacitance loss (-50 %)",
+     "p": 0.037,
+     "pred": "124.3 mV rms",
+     "range": "95.8 mV rms to 161.4 mV rms"
+    }
+   ]
+  },
+  {
+   "key": "dc:TP3",
+   "what": "DC voltage",
+   "tp": "TP3",
+   "ref": null,
+   "hv": true,
+   "cost": 3.0,
+   "eig": 0.383,
+   "H": 1.562,
+   "value": 9.73,
+   "reading": "9.73 V",
+   "spent": 19.0,
+   "groups": [
+    {
+     "group": 5,
+     "p": 0.7321,
+     "members": [
+      "C1 leaky (DC leakage current through the can)"
+     ]
+    },
+    {
+     "group": 0,
+     "p": 0.1849,
+     "members": [
+      "no fault",
+      "V3 low emission (worn cathode)",
+      "V4 low emission (worn cathode)"
+     ]
+    },
+    {
+     "group": -1,
+     "p": 0.0751,
+     "members": [
+      "No single fault fits (unmodeled)"
+     ]
+    },
+    {
+     "group": 3,
+     "p": 0.0037,
+     "members": [
+      "C1 capacitance loss (-50 %)",
+      "C1 high ESR"
+     ]
+    },
+    {
+     "group": 22,
+     "p": 0.0024,
+     "members": [
+      "V3 drawing excess current (grid running positive)",
+      "V4 drawing excess current (grid running positive)"
+     ]
+    }
+   ],
+   "unmodeled": 0.0751,
+   "expected": [
+    {
+     "label": "C1 leaky (DC leakage current through the can)",
+     "p": 0.6026,
+     "pred": "10.62 V",
+     "range": "9.60 V to 11.74 V"
+    },
+    {
+     "label": "V4 drawing excess current (grid running positive)",
+     "p": 0.1348,
+     "pred": "11.84 V",
+     "range": "10.59 V to 13.25 V"
+    },
+    {
+     "label": "no fault",
+     "p": 0.0832,
+     "pred": "10.83 V",
+     "range": "9.81 V to 11.95 V"
+    }
+   ]
+  },
+  {
+   "key": "lift:C1",
+   "what": "lift and test the part",
+   "tp": null,
+   "ref": "C1",
+   "hv": true,
+   "cost": 12.0,
+   "eig": 0.608,
+   "H": 1.129,
+   "value": 1.0,
+   "reading": "out of tolerance",
+   "spent": 31.0,
+   "groups": [
+    {
+     "group": 5,
+     "p": 0.9635,
+     "members": [
+      "C1 leaky (DC leakage current through the can)"
+     ]
+    },
+    {
+     "group": -1,
+     "p": 0.0291,
+     "members": [
+      "No single fault fits (unmodeled)"
+     ]
+    },
+    {
+     "group": 3,
+     "p": 0.0048,
+     "members": [
+      "C1 capacitance loss (-50 %)",
+      "C1 high ESR"
+     ]
+    },
+    {
+     "group": 0,
+     "p": 0.0025,
+     "members": [
+      "no fault",
+      "V3 low emission (worn cathode)",
+      "V4 low emission (worn cathode)"
+     ]
+    },
+    {
+     "group": 22,
+     "p": 0.0,
+     "members": [
+      "V3 drawing excess current (grid running positive)",
+      "V4 drawing excess current (grid running positive)"
+     ]
+    }
+   ],
+   "unmodeled": 0.0291,
+   "expected": []
+  }
+ ],
+ "stop": "confident",
+ "top_group": 5,
+ "final": [
+  "C1 leaky (DC leakage current through the can)"
+ ],
+ "confidence": 0.9635,
+ "correct": true,
+ "effort": 31.0,
+ "keys": [
+  "dc:TP2",
+  "dc:TP1",
+  "hum:TP1",
+  "hum:TP2",
+  "dc:TP3",
+  "lift:C1"
+ ],
+ "matches_scored_run": true,
+ "agent_keys": [
+  "dc:TP2",
+  "dc:TP1",
+  "hum:TP1",
+  "hum:TP2",
+  "dc:TP3",
+  "lift:C1"
+ ],
+ "experiment_signature": "1252f9da02f648280b51eb96001c10b2f71cf7fca708f863c80eead21f1a6a1f"
+}

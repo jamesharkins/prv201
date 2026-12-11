@@ -631,6 +631,16 @@ class ToolBox:
                                   "and under every simulated single fault."]}
             nominal = hz.normal_max_v if hz.level == "hv" else None
             example = fault_label(hz.example_faults[0]) if hz.example_faults else None
+            if hz.level == "unvalidated_model":
+                # Not "normally low": an unchecked model cannot vouch for a low reading
+                # (ADR-034). Say where the model puts the point when that is high voltage.
+                high = hz.normal_max_v is not None and hz.normal_max_v >= HV_THRESHOLD_V
+                lines = hv_warning(hz.normal_max_v if high else None, f"{tp.id} ({tp.name})", caps)
+                lines.insert(1, "This circuit model has not been checked against the real unit "
+                                "yet, so every point in it is treated as high voltage.")
+                return {"target": target, "high_voltage": True, "hazard": hz.level,
+                        "normal_max_volts": hz.normal_max_v, "worst_case_volts": hz.worst_case_v,
+                        "lines": lines}
             return {"target": target, "high_voltage": True, "hazard": hz.level,
                     "normal_max_volts": hz.normal_max_v, "worst_case_volts": hz.worst_case_v,
                     "lines": hv_warning(nominal, f"{tp.id} ({tp.name})", caps,

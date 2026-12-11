@@ -1,0 +1,28 @@
+{
+ "split": "test_small",
+ "limit": null,
+ "units": 100,
+ "experiment_signature": "1252f9da02f648280b51eb96001c10b2f71cf7fca708f863c80eead21f1a6a1f",
+ "unmodeled_offset": 3.31,
+ "systems": {
+  "engine_gen": {
+   "n": 100,
+   "correct": null,
+   "named": null,
+   "right_part": null,
+   "unmodeled_flag": 0.01,
+   "mean_effort": 27.99,
+   "mean_steps": 5.67,
+   "per_fault": {},
+   "verdicts": {
+    "C1:leaky": 71,
+    "healthy": 16,
+    "V3:low_emission": 4,
+    "V4:low_emission": 3,
+    "V4:excess_current": 3,
+    "C1:cap_loss_50": 2,
+    "unmodeled": 1
+   }
+  }
+ }
+}

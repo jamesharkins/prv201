@@ -2,6 +2,29 @@
   "base_seed": 20260928,
   "circuit_index": 6,
   "datasets": {
+    "mark_x_psu__test": {
+      "failed_draws": 0,
+      "failures": 0,
+      "hypotheses": 28,
+      "retried_draws": 0,
+      "rows": 1440,
+      "seconds": 1.4
+    },
+    "mark_x_psu__test_aged": {
+      "failed_draws": 0,
+      "failures": 0,
+      "hypotheses": 28,
+      "retried_draws": 0,
+      "rows": 1440,
+      "seconds": 1.4
+    },
+    "mark_x_psu__test_small": {
+      "failed_draws": 0,
+      "failures": 0,
+      "hypotheses": 1,
+      "retried_draws": 0,
+      "rows": 100
+    },
     "mark_x_psu__train": {
       "failed_draws": 0,
       "failures": 0,

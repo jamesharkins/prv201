@@ -1,0 +1,995 @@
+{
+ "split": "test_aged",
+ "limit": null,
+ "units": 1440,
+ "experiment_signature": "1252f9da02f648280b51eb96001c10b2f71cf7fca708f863c80eead21f1a6a1f",
+ "unmodeled_offset": 3.31,
+ "systems": {
+  "engine_gen": {
+   "n": 1440,
+   "correct": 0.9132,
+   "named": 0.8583,
+   "right_part": 0.8688,
+   "unmodeled_flag": 0.0639,
+   "mean_effort": 16.23,
+   "mean_steps": 3.85,
+   "per_fault": {
+    "C1:open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 12.82,
+     "verdicts": {
+      "C1:open": 40
+     }
+    },
+    "C1:short": {
+     "n": 40,
+     "correct": 0.225,
+     "named": 0.225,
+     "right_part": 0.225,
+     "effort": 4.92,
+     "verdicts": {
+      "unmodeled": 31,
+      "C1:short": 9
+     }
+    },
+    "C1:cap_loss_50": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 1.0,
+     "effort": 18.35,
+     "verdicts": {
+      "C1:cap_loss_50": 37,
+      "C1:high_esr": 2,
+      "C1:leaky": 1
+     }
+    },
+    "C1:cap_loss_90": {
+     "n": 40,
+     "correct": 0.925,
+     "named": 0.925,
+     "right_part": 0.975,
+     "effort": 15.9,
+     "verdicts": {
+      "C1:cap_loss_90": 37,
+      "C1:high_esr": 2,
+      "unmodeled": 1
+     }
+    },
+    "C1:high_esr": {
+     "n": 40,
+     "correct": 0.925,
+     "named": 0.925,
+     "right_part": 0.975,
+     "effort": 24.88,
+     "verdicts": {
+      "C1:high_esr": 33,
+      "C1:cap_loss_50": 4,
+      "C1:cap_loss_90": 2,
+      "unmodeled": 1
+     }
+    },
+    "C1:leaky": {
+     "n": 200,
+     "correct": 0.92,
+     "named": 0.92,
+     "right_part": 0.965,
+     "effort": 22.49,
+     "verdicts": {
+      "C1:leaky": 184,
+      "C1:cap_loss_50": 9,
+      "unmodeled": 4,
+      "V4:excess_current": 1
+     }
+    },
+    "R1:open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 8.53,
+     "verdicts": {
+      "R1:open": 40
+     }
+    },
+    "R1:short": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 6.2,
+     "verdicts": {
+      "R1:short": 40
+     }
+    },
+    "R1:drift_x0.5": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 10.12,
+     "verdicts": {
+      "R1:drift_x0.5": 40
+     }
+    },
+    "R1:drift_x2": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 12.57,
+     "verdicts": {
+      "R1:drift_x2": 39,
+      "unmodeled": 1
+     }
+    },
+    "R1:drift_x10": {
+     "n": 40,
+     "correct": 0.9,
+     "named": 0.9,
+     "right_part": 0.9,
+     "effort": 17.0,
+     "verdicts": {
+      "R1:drift_x10": 36,
+      "unmodeled": 4
+     }
+    },
+    "C2:open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 12.7,
+     "verdicts": {
+      "C2:open": 40
+     }
+    },
+    "C2:short": {
+     "n": 40,
+     "correct": 0.65,
+     "named": 0.65,
+     "right_part": 0.65,
+     "effort": 12.55,
+     "verdicts": {
+      "C2:short": 26,
+      "unmodeled": 14
+     }
+    },
+    "C2:cap_loss_50": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 18.4,
+     "verdicts": {
+      "C2:cap_loss_50": 39,
+      "C2:high_esr": 1
+     }
+    },
+    "C2:cap_loss_90": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 19.15,
+     "verdicts": {
+      "C2:cap_loss_90": 37,
+      "C2:high_esr": 3
+     }
+    },
+    "C2:high_esr": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 21.18,
+     "verdicts": {
+      "C2:high_esr": 22,
+      "C2:cap_loss_90": 11,
+      "C2:cap_loss_50": 6,
+      "unmodeled": 1
+     }
+    },
+    "C2:leaky": {
+     "n": 200,
+     "correct": 0.92,
+     "named": 0.92,
+     "right_part": 0.92,
+     "effort": 18.89,
+     "verdicts": {
+      "C2:leaky": 184,
+      "unmodeled": 16
+     }
+    },
+    "R2:open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 7.53,
+     "verdicts": {
+      "R2:open": 40
+     }
+    },
+    "R2:short": {
+     "n": 40,
+     "correct": 0.625,
+     "named": 0.625,
+     "right_part": 0.625,
+     "effort": 17.35,
+     "verdicts": {
+      "R2:short": 25,
+      "unmodeled": 15
+     }
+    },
+    "R2:drift_x0.5": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 11.78,
+     "verdicts": {
+      "R2:drift_x0.5": 39,
+      "unmodeled": 1
+     }
+    },
+    "R2:drift_x2": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 9.32,
+     "verdicts": {
+      "R2:drift_x2": 40
+     }
+    },
+    "R2:drift_x10": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 6.8,
+     "verdicts": {
+      "R2:drift_x10": 40
+     }
+    },
+    "V5:low_emission": {
+     "n": 40,
+     "correct": 0.95,
+     "named": 0.95,
+     "right_part": 0.95,
+     "effort": 16.38,
+     "verdicts": {
+      "V5:low_emission": 38,
+      "unmodeled": 2
+     }
+    },
+    "V5:heater_open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 3.0,
+     "verdicts": {
+      "V5:heater_open": 40
+     }
+    },
+    "V3:low_emission": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.0,
+     "right_part": 0.025,
+     "effort": 20.5,
+     "verdicts": {
+      "V4:low_emission": 19,
+      "V3:low_emission": 14,
+      "healthy": 7
+     }
+    },
+    "V3:excess_current": {
+     "n": 40,
+     "correct": 0.8,
+     "named": 0.8,
+     "right_part": 0.8,
+     "effort": 25.73,
+     "verdicts": {
+      "V3:excess_current": 25,
+      "V4:excess_current": 8,
+      "healthy": 6,
+      "unmodeled": 1
+     }
+    },
+    "V4:low_emission": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 0.0,
+     "right_part": 0.0,
+     "effort": 20.75,
+     "verdicts": {
+      "V4:low_emission": 20,
+      "V3:low_emission": 12,
+      "healthy": 8
+     }
+    },
+    "V4:excess_current": {
+     "n": 40,
+     "correct": 0.8,
+     "named": 0.8,
+     "right_part": 0.8,
+     "effort": 22.93,
+     "verdicts": {
+      "V3:excess_current": 21,
+      "V4:excess_current": 11,
+      "healthy": 7,
+      "R2:drift_x0.5": 1
+     }
+    }
+   },
+   "verdicts": {}
+  },
+  "half_split": {
+   "n": 1440,
+   "correct": 0.9049,
+   "named": 0.8507,
+   "right_part": 0.8632,
+   "unmodeled_flag": 0.0604,
+   "mean_effort": 19.22,
+   "mean_steps": 3.94,
+   "per_fault": {
+    "C1:open": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 20.45,
+     "verdicts": {
+      "C1:open": 39,
+      "unmodeled": 1
+     }
+    },
+    "C1:short": {
+     "n": 40,
+     "correct": 0.0,
+     "named": 0.0,
+     "right_part": 0.0,
+     "effort": 3.0,
+     "verdicts": {
+      "unmodeled": 40
+     }
+    },
+    "C1:cap_loss_50": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 1.0,
+     "effort": 16.3,
+     "verdicts": {
+      "C1:cap_loss_50": 36,
+      "C1:high_esr": 3,
+      "C1:leaky": 1
+     }
+    },
+    "C1:cap_loss_90": {
+     "n": 40,
+     "correct": 0.875,
+     "named": 0.875,
+     "right_part": 0.975,
+     "effort": 19.88,
+     "verdicts": {
+      "C1:cap_loss_90": 35,
+      "C1:high_esr": 2,
+      "C1:open": 2,
+      "unmodeled": 1
+     }
+    },
+    "C1:high_esr": {
+     "n": 40,
+     "correct": 0.9,
+     "named": 0.9,
+     "right_part": 0.95,
+     "effort": 22.65,
+     "verdicts": {
+      "C1:high_esr": 33,
+      "C1:cap_loss_50": 3,
+      "C1:cap_loss_90": 2,
+      "unmodeled": 2
+     }
+    },
+    "C1:leaky": {
+     "n": 200,
+     "correct": 0.875,
+     "named": 0.875,
+     "right_part": 0.92,
+     "effort": 25.62,
+     "verdicts": {
+      "C1:leaky": 175,
+      "C1:cap_loss_50": 9,
+      "healthy": 6,
+      "V3:excess_current": 4
+     }
+    },
+    "R1:open": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 18.88,
+     "verdicts": {
+      "R1:open": 39,
+      "unmodeled": 1
+     }
+    },
+    "R1:short": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 6.6,
+     "verdicts": {
+      "R1:short": 40
+     }
+    },
+    "R1:drift_x0.5": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 8.78,
+     "verdicts": {
+      "R1:drift_x0.5": 40
+     }
+    },
+    "R1:drift_x2": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 12.22,
+     "verdicts": {
+      "R1:drift_x2": 39,
+      "unmodeled": 1
+     }
+    },
+    "R1:drift_x10": {
+     "n": 40,
+     "correct": 0.875,
+     "named": 0.875,
+     "right_part": 0.875,
+     "effort": 20.57,
+     "verdicts": {
+      "R1:drift_x10": 35,
+      "unmodeled": 5
+     }
+    },
+    "C2:open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 19.6,
+     "verdicts": {
+      "C2:open": 40
+     }
+    },
+    "C2:short": {
+     "n": 40,
+     "correct": 0.875,
+     "named": 0.875,
+     "right_part": 0.875,
+     "effort": 21.3,
+     "verdicts": {
+      "C2:short": 35,
+      "unmodeled": 5
+     }
+    },
+    "C2:cap_loss_50": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 21.1,
+     "verdicts": {
+      "C2:cap_loss_50": 38,
+      "C2:high_esr": 2
+     }
+    },
+    "C2:cap_loss_90": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 20.85,
+     "verdicts": {
+      "C2:cap_loss_90": 36,
+      "C2:high_esr": 3,
+      "V4:low_emission": 1
+     }
+    },
+    "C2:high_esr": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 22.9,
+     "verdicts": {
+      "C2:high_esr": 22,
+      "C2:cap_loss_90": 11,
+      "C2:cap_loss_50": 6,
+      "unmodeled": 1
+     }
+    },
+    "C2:leaky": {
+     "n": 200,
+     "correct": 0.915,
+     "named": 0.915,
+     "right_part": 0.915,
+     "effort": 19.67,
+     "verdicts": {
+      "C2:leaky": 183,
+      "unmodeled": 17
+     }
+    },
+    "R2:open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 19.18,
+     "verdicts": {
+      "R2:open": 40
+     }
+    },
+    "R2:short": {
+     "n": 40,
+     "correct": 0.775,
+     "named": 0.775,
+     "right_part": 0.775,
+     "effort": 20.62,
+     "verdicts": {
+      "R2:short": 31,
+      "unmodeled": 9
+     }
+    },
+    "R2:drift_x0.5": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 14.88,
+     "verdicts": {
+      "R2:drift_x0.5": 39,
+      "unmodeled": 1
+     }
+    },
+    "R2:drift_x2": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 14.6,
+     "verdicts": {
+      "R2:drift_x2": 40
+     }
+    },
+    "R2:drift_x10": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 17.25,
+     "verdicts": {
+      "R2:drift_x10": 40
+     }
+    },
+    "V5:low_emission": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 24.32,
+     "verdicts": {
+      "V5:low_emission": 39,
+      "healthy": 1
+     }
+    },
+    "V5:heater_open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 3.0,
+     "verdicts": {
+      "V5:heater_open": 40
+     }
+    },
+    "V3:low_emission": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.0,
+     "right_part": 0.025,
+     "effort": 23.55,
+     "verdicts": {
+      "V3:low_emission": 19,
+      "V4:low_emission": 16,
+      "healthy": 4,
+      "V3:excess_current": 1
+     }
+    },
+    "V3:excess_current": {
+     "n": 40,
+     "correct": 0.775,
+     "named": 0.775,
+     "right_part": 0.775,
+     "effort": 26.0,
+     "verdicts": {
+      "V3:excess_current": 28,
+      "healthy": 7,
+      "V4:excess_current": 4,
+      "V3:low_emission": 1
+     }
+    },
+    "V4:low_emission": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.0,
+     "right_part": 0.025,
+     "effort": 24.12,
+     "verdicts": {
+      "V4:low_emission": 21,
+      "healthy": 9,
+      "V3:low_emission": 9,
+      "V4:excess_current": 1
+     }
+    },
+    "V4:excess_current": {
+     "n": 40,
+     "correct": 0.8,
+     "named": 0.8,
+     "right_part": 0.8,
+     "effort": 22.75,
+     "verdicts": {
+      "V4:excess_current": 16,
+      "V3:excess_current": 16,
+      "healthy": 6,
+      "V4:low_emission": 1
+     }
+    }
+   },
+   "verdicts": {}
+  },
+  "fixed_order": {
+   "n": 1440,
+   "correct": 0.9056,
+   "named": 0.8514,
+   "right_part": 0.8639,
+   "unmodeled_flag": 0.059,
+   "mean_effort": 19.94,
+   "mean_steps": 3.97,
+   "per_fault": {
+    "C1:open": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 22.25,
+     "verdicts": {
+      "C1:open": 39,
+      "unmodeled": 1
+     }
+    },
+    "C1:short": {
+     "n": 40,
+     "correct": 0.0,
+     "named": 0.0,
+     "right_part": 0.0,
+     "effort": 3.0,
+     "verdicts": {
+      "unmodeled": 40
+     }
+    },
+    "C1:cap_loss_50": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 1.0,
+     "effort": 16.3,
+     "verdicts": {
+      "C1:cap_loss_50": 36,
+      "C1:high_esr": 3,
+      "C1:leaky": 1
+     }
+    },
+    "C1:cap_loss_90": {
+     "n": 40,
+     "correct": 0.875,
+     "named": 0.875,
+     "right_part": 0.975,
+     "effort": 22.57,
+     "verdicts": {
+      "C1:cap_loss_90": 35,
+      "C1:high_esr": 2,
+      "C1:open": 2,
+      "unmodeled": 1
+     }
+    },
+    "C1:high_esr": {
+     "n": 40,
+     "correct": 0.9,
+     "named": 0.9,
+     "right_part": 0.95,
+     "effort": 22.65,
+     "verdicts": {
+      "C1:high_esr": 33,
+      "C1:cap_loss_50": 3,
+      "C1:cap_loss_90": 2,
+      "unmodeled": 2
+     }
+    },
+    "C1:leaky": {
+     "n": 200,
+     "correct": 0.885,
+     "named": 0.885,
+     "right_part": 0.93,
+     "effort": 27.0,
+     "verdicts": {
+      "C1:leaky": 177,
+      "C1:cap_loss_50": 9,
+      "healthy": 6,
+      "V3:excess_current": 3
+     }
+    },
+    "R1:open": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 18.88,
+     "verdicts": {
+      "R1:open": 39,
+      "unmodeled": 1
+     }
+    },
+    "R1:short": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 6.6,
+     "verdicts": {
+      "R1:short": 40
+     }
+    },
+    "R1:drift_x0.5": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 8.78,
+     "verdicts": {
+      "R1:drift_x0.5": 40
+     }
+    },
+    "R1:drift_x2": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 12.35,
+     "verdicts": {
+      "R1:drift_x2": 39,
+      "unmodeled": 1
+     }
+    },
+    "R1:drift_x10": {
+     "n": 40,
+     "correct": 0.875,
+     "named": 0.875,
+     "right_part": 0.875,
+     "effort": 21.62,
+     "verdicts": {
+      "R1:drift_x10": 35,
+      "unmodeled": 5
+     }
+    },
+    "C2:open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 19.6,
+     "verdicts": {
+      "C2:open": 40
+     }
+    },
+    "C2:short": {
+     "n": 40,
+     "correct": 0.875,
+     "named": 0.875,
+     "right_part": 0.875,
+     "effort": 21.3,
+     "verdicts": {
+      "C2:short": 35,
+      "unmodeled": 5
+     }
+    },
+    "C2:cap_loss_50": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 21.27,
+     "verdicts": {
+      "C2:cap_loss_50": 37,
+      "C2:high_esr": 2,
+      "V4:excess_current": 1
+     }
+    },
+    "C2:cap_loss_90": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 21.15,
+     "verdicts": {
+      "C2:cap_loss_90": 36,
+      "C2:high_esr": 3,
+      "V4:low_emission": 1
+     }
+    },
+    "C2:high_esr": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 23.55,
+     "verdicts": {
+      "C2:high_esr": 22,
+      "C2:cap_loss_90": 11,
+      "C2:cap_loss_50": 5,
+      "C2:open": 1
+     }
+    },
+    "C2:leaky": {
+     "n": 200,
+     "correct": 0.915,
+     "named": 0.915,
+     "right_part": 0.915,
+     "effort": 19.67,
+     "verdicts": {
+      "C2:leaky": 183,
+      "unmodeled": 17
+     }
+    },
+    "R2:open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 19.18,
+     "verdicts": {
+      "R2:open": 40
+     }
+    },
+    "R2:short": {
+     "n": 40,
+     "correct": 0.8,
+     "named": 0.8,
+     "right_part": 0.8,
+     "effort": 21.15,
+     "verdicts": {
+      "R2:short": 32,
+      "unmodeled": 8
+     }
+    },
+    "R2:drift_x0.5": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 16.07,
+     "verdicts": {
+      "R2:drift_x0.5": 39,
+      "unmodeled": 1
+     }
+    },
+    "R2:drift_x2": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 16.68,
+     "verdicts": {
+      "R2:drift_x2": 40
+     }
+    },
+    "R2:drift_x10": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 17.75,
+     "verdicts": {
+      "R2:drift_x10": 40
+     }
+    },
+    "V5:low_emission": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.975,
+     "right_part": 0.975,
+     "effort": 25.07,
+     "verdicts": {
+      "V5:low_emission": 39,
+      "healthy": 1
+     }
+    },
+    "V5:heater_open": {
+     "n": 40,
+     "correct": 1.0,
+     "named": 1.0,
+     "right_part": 1.0,
+     "effort": 3.0,
+     "verdicts": {
+      "V5:heater_open": 40
+     }
+    },
+    "V3:low_emission": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.0,
+     "right_part": 0.025,
+     "effort": 25.02,
+     "verdicts": {
+      "V3:low_emission": 22,
+      "V4:low_emission": 13,
+      "healthy": 4,
+      "V3:excess_current": 1
+     }
+    },
+    "V3:excess_current": {
+     "n": 40,
+     "correct": 0.725,
+     "named": 0.725,
+     "right_part": 0.725,
+     "effort": 26.43,
+     "verdicts": {
+      "V3:excess_current": 27,
+      "healthy": 7,
+      "V4:excess_current": 3,
+      "V3:low_emission": 1
+     }
+    },
+    "V4:low_emission": {
+     "n": 40,
+     "correct": 0.975,
+     "named": 0.0,
+     "right_part": 0.025,
+     "effort": 26.48,
+     "verdicts": {
+      "V4:low_emission": 26,
+      "healthy": 9,
+      "V3:low_emission": 4,
+      "V4:excess_current": 1
+     }
+    },
+    "V4:excess_current": {
+     "n": 40,
+     "correct": 0.8,
+     "named": 0.8,
+     "right_part": 0.8,
+     "effort": 25.82,
+     "verdicts": {
+      "V4:excess_current": 21,
+      "V3:excess_current": 11,
+      "healthy": 6,
+      "V4:low_emission": 1
+     }
+    }
+   },
+   "verdicts": {}
+  }
+ }
+}

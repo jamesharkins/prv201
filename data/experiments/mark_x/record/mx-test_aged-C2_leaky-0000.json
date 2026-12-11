@@ -1,0 +1,301 @@
+{
+ "case": "mx-test_aged-C2:leaky-0000",
+ "split": "test_aged",
+ "circuit": "mark_x_psu",
+ "truth": "C2:leaky",
+ "truth_label": "C2 leaky (DC leakage current through the can)",
+ "severity": {
+  "aged": 1.0,
+  "leak_ohms": 19218.360607559243,
+  "mains_factor": 1.0485782127117567
+ },
+ "aged": true,
+ "true_values": {
+  "dc:TP1": 380.3219909667969,
+  "dc:TP2": 264.7749938964844,
+  "dc:TP3": 8.672109603881836,
+  "hum:TP1": 5.311079978942871,
+  "hum:TP2": 0.056165698915719986
+ },
+ "start": {
+  "groups": [
+   {
+    "group": 0,
+    "p": 0.0983,
+    "members": [
+     "no fault",
+     "V3 low emission (worn cathode)",
+     "V4 low emission (worn cathode)"
+    ]
+   },
+   {
+    "group": 13,
+    "p": 0.0983,
+    "members": [
+     "C2 capacitance loss (-50 %)",
+     "C2 capacitance loss (-90 %)",
+     "C2 high ESR"
+    ]
+   },
+   {
+    "group": 3,
+    "p": 0.0655,
+    "members": [
+     "C1 capacitance loss (-50 %)",
+     "C1 high ESR"
+    ]
+   },
+   {
+    "group": 22,
+    "p": 0.0655,
+    "members": [
+     "V3 drawing excess current (grid running positive)",
+     "V4 drawing excess current (grid running positive)"
+    ]
+   },
+   {
+    "group": -1,
+    "p": 0.05,
+    "members": [
+     "No single fault fits (unmodeled)"
+    ]
+   }
+  ],
+  "entropy_bits": 4.459
+ },
+ "steps": [
+  {
+   "key": "dc:TP2",
+   "what": "DC voltage",
+   "tp": "TP2",
+   "ref": null,
+   "hv": true,
+   "cost": 3.0,
+   "eig": 2.338,
+   "H": 4.459,
+   "value": 262.8,
+   "reading": "262.8 V",
+   "spent": 3.0,
+   "groups": [
+    {
+     "group": 14,
+     "p": 0.3044,
+     "members": [
+      "C2 leaky (DC leakage current through the can)"
+     ]
+    },
+    {
+     "group": 1,
+     "p": 0.2352,
+     "members": [
+      "C1 open circuit"
+     ]
+    },
+    {
+     "group": 20,
+     "p": 0.2231,
+     "members": [
+      "V5 low emission (worn cathode)"
+     ]
+    },
+    {
+     "group": -1,
+     "p": 0.1733,
+     "members": [
+      "No single fault fits (unmodeled)"
+     ]
+    },
+    {
+     "group": 17,
+     "p": 0.0578,
+     "members": [
+      "R2 value drifted to 0.5x"
+     ]
+    }
+   ],
+   "unmodeled": 0.1733,
+   "expected": [
+    {
+     "label": "no fault",
+     "p": 0.0328,
+     "pred": "339.6 V",
+     "range": "312.7 V to 368.8 V"
+    },
+    {
+     "label": "C1 short circuit",
+     "p": 0.0328,
+     "pred": "429.8 mV",
+     "range": "22.1 mV to 4.85 V"
+    },
+    {
+     "label": "C1 open circuit",
+     "p": 0.0328,
+     "pred": "275.2 V",
+     "range": "257.3 V to 294.4 V"
+    }
+   ]
+  },
+  {
+   "key": "dc:TP1",
+   "what": "DC voltage",
+   "tp": "TP1",
+   "ref": null,
+   "hv": true,
+   "cost": 3.0,
+   "eig": 1.405,
+   "H": 2.225,
+   "value": 380.90000000000003,
+   "reading": "380.9 V",
+   "spent": 6.0,
+   "groups": [
+    {
+     "group": 14,
+     "p": 0.886,
+     "members": [
+      "C2 leaky (DC leakage current through the can)"
+     ]
+    },
+    {
+     "group": -1,
+     "p": 0.114,
+     "members": [
+      "No single fault fits (unmodeled)"
+     ]
+    },
+    {
+     "group": 9,
+     "p": 0.0,
+     "members": [
+      "R1 value drifted to 2x"
+     ]
+    },
+    {
+     "group": 16,
+     "p": 0.0,
+     "members": [
+      "R2 short circuit"
+     ]
+    },
+    {
+     "group": 17,
+     "p": 0.0,
+     "members": [
+      "R2 value drifted to 0.5x"
+     ]
+    }
+   ],
+   "unmodeled": 0.114,
+   "expected": [
+    {
+     "label": "C2 leaky (DC leakage current through the can)",
+     "p": 0.3044,
+     "pred": "389.5 V",
+     "range": "366.8 V to 413.5 V"
+    },
+    {
+     "label": "C1 open circuit",
+     "p": 0.2352,
+     "pred": "302.1 V",
+     "range": "295.4 V to 309.0 V"
+    },
+    {
+     "label": "V5 low emission (worn cathode)",
+     "p": 0.2231,
+     "pred": "300.5 V",
+     "range": "293.6 V to 307.5 V"
+    }
+   ]
+  },
+  {
+   "key": "dc:TP3",
+   "what": "DC voltage",
+   "tp": "TP3",
+   "ref": null,
+   "hv": true,
+   "cost": 3.0,
+   "eig": 0.166,
+   "H": 0.512,
+   "value": 8.68,
+   "reading": "8.68 V",
+   "spent": 9.0,
+   "groups": [
+    {
+     "group": 14,
+     "p": 0.9465,
+     "members": [
+      "C2 leaky (DC leakage current through the can)"
+     ]
+    },
+    {
+     "group": -1,
+     "p": 0.0535,
+     "members": [
+      "No single fault fits (unmodeled)"
+     ]
+    },
+    {
+     "group": 9,
+     "p": 0.0,
+     "members": [
+      "R1 value drifted to 2x"
+     ]
+    },
+    {
+     "group": 16,
+     "p": 0.0,
+     "members": [
+      "R2 short circuit"
+     ]
+    },
+    {
+     "group": 17,
+     "p": 0.0,
+     "members": [
+      "R2 value drifted to 0.5x"
+     ]
+    }
+   ],
+   "unmodeled": 0.0535,
+   "expected": [
+    {
+     "label": "C2 leaky (DC leakage current through the can)",
+     "p": 0.886,
+     "pred": "8.71 V",
+     "range": "7.83 V to 9.70 V"
+    },
+    {
+     "label": "R1 value drifted to 2x",
+     "p": 0.0,
+     "pred": "10.50 V",
+     "range": "9.54 V to 11.57 V"
+    },
+    {
+     "label": "R2 short circuit",
+     "p": 0.0,
+     "pred": "51.3 mV",
+     "range": "-21.0 mV to 224.5 mV"
+    }
+   ]
+  }
+ ],
+ "stop": "confident",
+ "top_group": 14,
+ "final": [
+  "C2 leaky (DC leakage current through the can)"
+ ],
+ "confidence": 0.9465,
+ "correct": true,
+ "effort": 9.0,
+ "keys": [
+  "dc:TP2",
+  "dc:TP1",
+  "dc:TP3"
+ ],
+ "matches_scored_run": true,
+ "agent_keys": [
+  "dc:TP2",
+  "dc:TP1",
+  "dc:TP3"
+ ],
+ "experiment_signature": "1252f9da02f648280b51eb96001c10b2f71cf7fca708f863c80eead21f1a6a1f"
+}

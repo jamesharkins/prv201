@@ -132,7 +132,7 @@ every point high voltage.
 
 On both splits, the engine's effort is 0.81x and 0.84x that of the half-split
 procedure. That is a smaller gain than on the six locked circuits, because a
-four-point supply with every point at the same cost leaves little to optimise.
+supply with three test points, all at the same cost, leaves little to optimise.
 
 **Leaky cans**, with 200 units each:
 

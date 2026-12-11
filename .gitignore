@@ -38,3 +38,6 @@ results/*.lock
 
 # Claude response cache (replays live runs for free; kept out of git for size)
 data/llm_cache/
+
+# Experiment checkpoints (regenerable: python -m experiments.<name>.simulate)
+data/experiments/*/sim/parts/

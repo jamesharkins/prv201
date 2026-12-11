@@ -1,0 +1,112 @@
+{
+  "circuit": "mark_x_psu",
+  "experiment_signature": "1252f9da02f648280b51eb96001c10b2f71cf7fca708f863c80eead21f1a6a1f",
+  "groups": 23,
+  "hypotheses": 29,
+  "nontrivial_groups": [
+    [
+      "healthy",
+      "V3:low_emission",
+      "V4:low_emission"
+    ],
+    [
+      "C1:cap_loss_50",
+      "C1:high_esr"
+    ],
+    [
+      "C2:cap_loss_50",
+      "C2:cap_loss_90",
+      "C2:high_esr"
+    ],
+    [
+      "V3:excess_current",
+      "V4:excess_current"
+    ]
+  ],
+  "seconds": 33.9,
+  "train_rows": 11600,
+  "unmodeled_calibration": {
+    "chosen": {
+      "fpr": 0.05,
+      "offset": 3.31,
+      "tpr": 0.4125
+    },
+    "fpr_budget": 0.05,
+    "grid": [
+      {
+        "fpr": 0.0,
+        "offset": 0.0,
+        "tpr": 0.175
+      },
+      {
+        "fpr": 0.0,
+        "offset": 0.5,
+        "tpr": 0.2
+      },
+      {
+        "fpr": 0.0,
+        "offset": 1.0,
+        "tpr": 0.25
+      },
+      {
+        "fpr": 0.0,
+        "offset": 1.5,
+        "tpr": 0.275
+      },
+      {
+        "fpr": 0.0,
+        "offset": 2.0,
+        "tpr": 0.275
+      },
+      {
+        "fpr": 0.005,
+        "offset": 2.5,
+        "tpr": 0.325
+      },
+      {
+        "fpr": 0.0225,
+        "offset": 3.0,
+        "tpr": 0.3875
+      },
+      {
+        "fpr": 0.085,
+        "offset": 3.5,
+        "tpr": 0.4375
+      },
+      {
+        "fpr": 0.2525,
+        "offset": 4.0,
+        "tpr": 0.5875
+      },
+      {
+        "fpr": 0.9225,
+        "offset": 5.0,
+        "tpr": 0.9625
+      },
+      {
+        "fpr": 0.96,
+        "offset": 6.0,
+        "tpr": 1.0
+      },
+      {
+        "fpr": 0.0475,
+        "offset": 3.25,
+        "tpr": 0.4125
+      },
+      {
+        "fpr": 0.06,
+        "offset": 3.38,
+        "tpr": 0.4375
+      },
+      {
+        "fpr": 0.05,
+        "offset": 3.31,
+        "tpr": 0.4125
+      }
+    ],
+    "negatives": 400,
+    "positives": 80
+  },
+  "unmodeled_prior": 0.05,
+  "val_rows": 2900
+}

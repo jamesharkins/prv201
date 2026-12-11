@@ -1,0 +1,46 @@
+{
+  "TP1": {
+    "example_faults": [
+      "C1:cap_loss_50",
+      "C1:cap_loss_90",
+      "C1:high_esr",
+      "C1:leaky",
+      "C1:open",
+      "C2:cap_loss_50"
+    ],
+    "faults_above_threshold": 26,
+    "flag_hv": true,
+    "hazard": "hv",
+    "name": "B+1 (reservoir, 392 V)",
+    "normal_max_v": 428.55,
+    "worst_case_v": 593.81,
+    "worst_fault": "R1:open"
+  },
+  "TP2": {
+    "example_faults": [
+      "C1:cap_loss_50",
+      "C1:cap_loss_90",
+      "C1:high_esr",
+      "C1:leaky",
+      "C1:open",
+      "C2:cap_loss_50"
+    ],
+    "faults_above_threshold": 24,
+    "flag_hv": true,
+    "hazard": "hv",
+    "name": "B+2 (filter, 342 V)",
+    "normal_max_v": 378.91,
+    "worst_case_v": 556.52,
+    "worst_fault": "R2:open"
+  },
+  "TP3": {
+    "example_faults": [],
+    "faults_above_threshold": 0,
+    "flag_hv": false,
+    "hazard": "lv",
+    "name": "EL84 cathodes (11.9 V)",
+    "normal_max_v": 13.79,
+    "worst_case_v": 30.45,
+    "worst_fault": "R2:open"
+  }
+}

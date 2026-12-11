@@ -1,0 +1,67 @@
+* Gregory Mark X - power section (EZ81 rectifier, 50 uF / 4.7k / 30 uF filter, EL84 pair load)
+* ---------------------------------------------------------------------------
+* Transcribed from the Gregory Mark X schematic drawn by Paul Marossy (5/22/05):
+*   400-0-400 V secondary -> V5 EZ81/6CA4 full-wave rectifier -> 50 uF (B+1, 392 V,
+*   centre tap of the output transformer) -> 4.7k 5 W -> 30 uF (B+2..B+6, 342 V:
+*   EL84 screens and every preamp plate). V3/V4 EL84 push-pull, cathodes joined to
+*   one 160 Ohm 5 W resistor (11.9 V). No bleeder resistor is drawn.
+* Model boundary (experiments/mark_x/README.md):
+*   * Rectifier: quasi-static capacitor-input model. Conduction half-angle th solves
+*     I = (2 Vpk / (pi Rs)) (sin th - th cos th) (one Newton step from a series start,
+*     nodes y/th0/th); B+1 = Vpk cos th - I/(240 C1), or the resistive-load average
+*     0.6366 Vpk - I Rs when that is higher (reservoir lost). Rs lumps the EZ81 and the
+*     winding. Ripple: 120 Hz current 2*Idc injected at B+1 (as in circuits/psu).
+*   * EL84 pair: behavioural pentodes, Ik = K (Vg2k/mu + Vg - Vk)^1.5 per tube, a fixed
+*     11 % to the screen above the knee; grids at 0 V DC (tremolo is AC-coupled).
+*   * Preamp and tremolo (V1, V2): one lumped DC load RPRE on B+2.
+*   * Output transformer primary: ROT, centre tap to plates.
+*   * Calibrated: VRS, VK3/VK4 and RPRE are set so the healthy nominal unit reads the
+*     schematic's own chart (B+1 392 V, B+2 342 V, cathodes 11.9 V). The model is not
+*     independently validated, so the safety layer treats every point as high voltage.
+* Run standalone: ngspice -b experiments/mark_x/circuit/mark_x_psu.cir
+* ---------------------------------------------------------------------------
+
+* ---- V5 EZ81 rectifier (quasi-static model; parameter nodes pk, cres, rs, run) ----
+VPK pk 0 DC 565.69
+VCRES cres 0 DC 50e-6
+VRS rs 0 DC 722
+VRUN run 0 DC 1
+BY y 0 V = max(3.14159265*V(rs)*I(VSENS)/(2*V(pk)), 1e-9)
+BTH0 th0 0 V = pow(3*V(y), 1/3)*(1 + pow(3*V(y), 2/3)/30)
+BTH th 0 V = min(V(th0) - (sin(V(th0)) - V(th0)*cos(V(th0)) - V(y))/(V(th0)*sin(V(th0))), 1.5707963)
+BRECT rect 0 V = V(run)*max(V(pk)*cos(V(th)) - I(VSENS)/(240*V(cres)), 0.63662*V(pk) - I(VSENS)*V(rs))
+LRECT rect rect_l 100
+VSENS rect_l b1 DC 0
+BRIP 0 b1 I = 2*V(humref)*I(VSENS)
+VHUMREF humref 0 DC 0 AC 0
+
+* ---- Filter: C1 50 uF reservoir (B+1), R1 4.7k 5 W, C2 30 uF (B+2) ----
+C1 b1 c1_esr 50u
+RESR_C1 c1_esr 0 5.305
+R1 b1 b2 4.7k
+C2 b2 c2_esr 30u
+RESR_C2 c2_esr 0 8.842
+
+* ---- Loads: output transformer primary, lumped preamp ----
+ROT b1 va 75
+RPRE b2 0 139k
+
+* ---- V3 / V4 EL84 pair (behavioural; parameter nodes kpN, muN, gN) and R2 ----
+VK3 kp3 0 DC 2.904e-3
+VMU3 mu3 0 DC 19
+VG3 g3 0 DC 0
+VK4 kp4 0 DC 2.904e-3
+VMU4 mu4 0 DC 19
+VG4 g4 0 DC 0
+BIA3 va k I = V(kp3)*pow(max((V(b2)-V(k))/V(mu3) + V(g3) - V(k), 0), 1.5)*0.89*tanh(max(V(va)-V(k), 0)/50)
+BIS3 b2 k I = V(kp3)*pow(max((V(b2)-V(k))/V(mu3) + V(g3) - V(k), 0), 1.5)*(1 - 0.89*tanh(max(V(va)-V(k), 0)/50))
+BIA4 va k I = V(kp4)*pow(max((V(b2)-V(k))/V(mu4) + V(g4) - V(k), 0), 1.5)*0.89*tanh(max(V(va)-V(k), 0)/50)
+BIS4 b2 k I = V(kp4)*pow(max((V(b2)-V(k))/V(mu4) + V(g4) - V(k), 0), 1.5)*(1 - 0.89*tanh(max(V(va)-V(k), 0)/50))
+R2 k 0 160
+
+.control
+set noaskquit
+op
+print v(b1) v(b2) v(k) i(vsens)
+.endc
+.end

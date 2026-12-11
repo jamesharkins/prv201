@@ -1,0 +1,62 @@
+id: mark_x_psu
+name: "Gregory Mark X - power section (EZ81, filter can, EL84 pair)"
+netlist: mark_x_psu.cir
+declared_supply_v: 566
+model_validation:
+  status: calibrated
+  evidence: >-
+    Three parameters (rectifier source resistance, EL84 constant, lumped preamp load) are
+    set so the healthy nominal unit reproduces the schematic's own voltage chart (B+1 392 V,
+    B+2 342 V, EL84 cathodes 11.9 V). That is a calibration, not an independent check, so
+    the model counts as unvalidated and every point is treated as high voltage (ADR-034).
+description: >
+  Power section of the Gregory Mark X (schematic drawn by Paul Marossy, 5/22/05):
+  400-0-400 V secondary, EZ81/6CA4 full-wave rectifier, 50 uF reservoir (B+1, 392 V,
+  output transformer centre tap), 4.7k 5 W dropper, 30 uF filter (B+2 to B+6, 342 V,
+  EL84 screens and all preamp plates), EL84 push-pull pair on one shared 160 Ohm 5 W
+  cathode resistor (11.9 V). The preamp and tremolo are one lumped DC load; mains wiring,
+  the power transformer, the fuse and the signal path are out of scope.
+stages:
+  - {id: psu_rect, name: "Rectifier and reservoir (B+1)"}
+  - {id: psu_filter, name: "Dropper and filter (B+2)"}
+  - {id: out_stage, name: "EL84 output pair and cathode resistor"}
+signal: null
+hum:
+  reference_source: VHUMREF
+  rectifiers:
+    - {id: hv, pk_source: VPK, cres_source: VCRES, reservoir: C1, pk_nominal: 565.69}
+fixtures: []
+infrastructure: [VPK, VCRES, VRS, VRUN, BY, BTH0, BTH, BRECT, LRECT, VSENS, BRIP, VHUMREF,
+                 ROT, RPRE, VK3, VMU3, VG3, VK4, VMU4, VG4]
+components:
+  - {ref: C1, kind: electrolytic, value: 50u, tolerance: 0.20, family: alu_elec, stage: psu_rect,
+     elements: {main: C1, esr: RESR_C1},
+     hint: "50 uF section of the twist-lock filter can (B+1 lug, fed from EZ81 pin 3); holds a lethal charge and there is no bleeder"}
+  - {ref: R1, kind: resistor, value: 4.7k, tolerance: 0.10, family: wirewound_10pct, stage: psu_filter,
+     rating: "5 W", elements: {main: R1},
+     hint: "4.7k 5 W dropping resistor beside the filter can, between the B+1 and B+2 lugs"}
+  - {ref: C2, kind: electrolytic, value: 30u, tolerance: 0.20, family: alu_elec, stage: psu_filter,
+     elements: {main: C2, esr: RESR_C2},
+     hint: "30 uF section of the filter can (B+2,3,4,5,6 lug); holds a lethal charge"}
+  - {ref: R2, kind: resistor, value: "160", tolerance: 0.10, family: wirewound_10pct, stage: out_stage,
+     rating: "5 W", elements: {main: R2},
+     hint: "160 Ohm 5 W cathode resistor shared by both EL84s (from pin 3 to ground)"}
+  - {ref: V5, kind: rectifier_tube, value: "EZ81/6CA4", family: ez81, stage: psu_rect,
+     elements: {main: BRECT, sense: VSENS}, params: {rs: VRS, run: VRUN},
+     hint: "EZ81/6CA4 rectifier tube (V5) beside the power transformer"}
+  - {ref: V3, kind: pentode, value: "EL84/6BQ5", family: el84, stage: out_stage,
+     elements: {main: BIA3, screen: BIS3}, params: {k: VK3, mu: VMU3, g: VG3},
+     hint: "EL84 output tube V3"}
+  - {ref: V4, kind: pentode, value: "EL84/6BQ5", family: el84, stage: out_stage,
+     elements: {main: BIA4, screen: BIS4}, params: {k: VK4, mu: VMU4, g: VG4},
+     hint: "EL84 output tube V4"}
+test_points:
+  - {id: TP1, node: b1, name: "B+1 (reservoir, 392 V)", stage: psu_rect, hv: true,
+     measurements: [dc, hum],
+     hint: "Filter can B+1 lug (50 uF +); also EZ81 pin 3 and the output transformer's red centre-tap wire"}
+  - {id: TP2, node: b2, name: "B+2 (filter, 342 V)", stage: psu_filter, hv: true,
+     measurements: [dc, hum],
+     hint: "Filter can B+2 lug (30 uF +); also pin 9 (screen) of either EL84"}
+  - {id: TP3, node: k, name: "EL84 cathodes (11.9 V)", stage: out_stage, hv: false,
+     measurements: [dc],
+     hint: "Pin 3 of either EL84, the top of the 160 Ohm 5 W resistor"}

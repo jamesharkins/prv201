@@ -5,6 +5,14 @@ Stated performance, warnings and known limitations travel with each release
 `differential/config.py` (`DIFFERENTIAL_MODEL`); a change of model re-runs the
 safety and grounding targets T15-T19 before release.
 
+## M5 capstone (December 2026)
+
+- No change to the engine, agent or safety code since `m3-ready`; no evaluation re-run. The
+  stated performance and limitations are those of the M3 document.
+- Added: a live-agent demonstration recording with step times (`tools/capture_m5.py`,
+  `docs/media/m5/`), its summary (`results/m5_demo.json`), the capstone video and the final
+  design document (`submissions/M5/`).
+
 ## 0.1.0 (unreleased, September 2026)
 
 - Circuit library (five blocks and a channel strip), fault catalog, ngspice Monte

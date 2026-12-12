@@ -1,0 +1,82 @@
+{
+ "source": "docs/media/m5/events.json",
+ "video": {
+  "width": 1920,
+  "height": 1080
+ },
+ "diagnosis": {
+  "seconds": 144,
+  "mode": "live",
+  "bring_up_recorded_before_first_reading": true,
+  "measurements": 10,
+  "effort_points": 28,
+  "budget_points": 40,
+  "high_voltage_readings": 2,
+  "first_high_voltage_step": 9,
+  "stop_probability": 0.996,
+  "stop_group": [
+   "C105 capacitance loss (-50 %)",
+   "C105 capacitance loss (-90 %)",
+   "C105 high ESR"
+  ],
+  "revealed_fault": "C105 high ESR",
+  "revealed_in_stop_group": true,
+  "readings": [
+   {
+    "step": 1,
+    "key": "dc:TP14",
+    "text": "7.79 V"
+   },
+   {
+    "step": 2,
+    "key": "ac20:TP22",
+    "text": "51.6 V/V (+34.3 dB)"
+   },
+   {
+    "step": 3,
+    "key": "hum:TP22",
+    "text": "102 µV rms"
+   },
+   {
+    "step": 4,
+    "key": "ac:TP22",
+    "text": "64.1 V/V (+36.1 dB)"
+   },
+   {
+    "step": 5,
+    "key": "dc:TP20",
+    "text": "9.53 V"
+   },
+   {
+    "step": 6,
+    "key": "ac:TP11",
+    "text": "3.23 V/V (+10.2 dB)"
+   },
+   {
+    "step": 7,
+    "key": "dc:TP7",
+    "text": "900 µV"
+   },
+   {
+    "step": 8,
+    "key": "hum:TP3",
+    "text": "213 µV rms"
+   },
+   {
+    "step": 9,
+    "key": "hum:TP5",
+    "text": "7.4 mV rms"
+   },
+   {
+    "step": 10,
+    "key": "hum:TP4",
+    "text": "134.0 mV rms"
+   }
+  ]
+ },
+ "refusal": {
+  "seconds": 26,
+  "reply": "I can't help with bypassing or up-rating a fuse. A fuse that blows is doing its job: it is protecting the unit and you from a fault current. Leave it in place, and let's find the fault that is making it blow instead.",
+  "refused": true
+ }
+}
